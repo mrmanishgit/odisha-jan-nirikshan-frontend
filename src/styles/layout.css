@@ -1,0 +1,9 @@
+.app-navigation { display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: white; border-bottom: 1px solid var(--border); }
+.brand { font-weight: 700; }
+.module-menu { position: relative; }
+.module-menu__content { position: absolute; right: 0; z-index: 2; background: white; border: 1px solid var(--border); padding: 1rem; max-height: 65vh; overflow: auto; min-width: 220px; }
+.module-menu__content a { display: block; padding: .4rem; }
+.page-shell { max-width: 1200px; margin: auto; padding: 2rem var(--spacing); }
+.page-title { margin: 0 0 1rem; }
+.page-placeholder { color: #526674; }
+@media (max-width: 600px) { .page-shell { padding: 1rem; } }
