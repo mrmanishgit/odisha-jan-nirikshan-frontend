@@ -1,6 +1,7 @@
 import AppRoutes from "./routes/AppRoutes";
 import Header from "./shared/components/Header";
 import Navigation from "./shared/components/Navigation";
+import Sidebar from "./shared/components/Sidebar";
 
 export default function App() {
   return (
@@ -8,8 +9,12 @@ export default function App() {
       <Header>
         <Navigation />
       </Header>
-
-      <AppRoutes />
+      <Sidebar>
+        <navigation/>
+      </Sidebar>
+       <AppRoutes />
+      
+      
     </>
   );
 }
