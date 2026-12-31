@@ -1,6 +1,3 @@
-import PageShell from '../../../shared/components/PageShell';
-
-// UI scaffold only: implement the Login workflow in a later sprint.
-export default function LoginPage() {
-  return <PageShell title="Login" className="login-page" />;
-}
+import {Link} from 'react-router-dom';
+import {useState} from 'react';
+export default function LoginPage(){const [msg,setMsg]=useState('');return <main className="inner-page"><h1>Login</h1><p>Odisha Jan Nirikshan portal</p><form onSubmit={e=>{e.preventDefault();setMsg('Login requires the backend authentication API. No credentials were sent.');}}><label htmlFor="user">User ID / Mobile / Email</label><input id="user" required autoComplete="username"/><label htmlFor="pass">Password</label><input id="pass" type="password" required autoComplete="current-password"/><button className="primary-btn">Login</button></form>{msg&&<p role="status">{msg}</p>}<div className="inner-links"><Link to="/auth/forgot-password">Forgot password</Link><Link to="/register">Register</Link><Link to="/role-selection">Role selection preview</Link></div></main>}

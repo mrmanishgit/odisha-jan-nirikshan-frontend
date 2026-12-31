@@ -1,3 +1,6 @@
+import RegisterPage from '../features/auth/pages/RegisterPage';
+import RoleSelectionPage from '../features/auth/pages/RoleSelectionPage';
+import ContactPage from '../features/home/pages/ContactPage';
 import { Routes, Route } from 'react-router-dom';
 import HomePage from '../features/home/pages/HomePage';
 import LoginPage from '../features/auth/pages/LoginPage';
@@ -78,6 +81,9 @@ import EvidencePreviewPage from '../features/evidence/pages/EvidencePreviewPage'
 export default function AppRoutes() {
   return <Routes>
     <Route path="/" element={<HomePage />} />
+    <Route path="/register" element={<RegisterPage />} />
+    <Route path="/role-selection" element={<RoleSelectionPage />} />
+    <Route path="/contact" element={<ContactPage />} />
     <Route path="/login" element={<LoginPage />} />
     <Route path="/auth/forgot-password" element={<ForgotPasswordPage />} />
     <Route path="/auth/reset-password" element={<ResetPasswordPage />} />

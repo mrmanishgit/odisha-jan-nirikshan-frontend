@@ -1,0 +1,3 @@
+import {Link} from 'react-router-dom';
+const roles=[['Citizen','/citizen/citizen-home'],['Contractor','/progress/progress-list'],['Field Engineer (JE / AE)','/inspections/inspection-list'],['District Admin','/dashboard/district-dashboard'],['Department Admin','/dashboard/department-dashboard'],['Super Admin','/dashboard/admin-dashboard']];
+export default function RoleSelectionPage(){return <main className="inner-page"><h1>Select User Role</h1><p className="demo-note">Navigation preview only; authorization is not implemented.</p><div className="service-grid">{roles.map(([name,path])=><Link className="service" key={name} to={path}><strong>{name}</strong></Link>)}</div></main>}

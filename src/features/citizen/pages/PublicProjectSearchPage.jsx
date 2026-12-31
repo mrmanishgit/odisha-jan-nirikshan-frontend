@@ -1,6 +1,4 @@
-import PageShell from '../../../shared/components/PageShell';
-
-// UI scaffold only: implement the Public Project Search workflow in a later sprint.
-export default function PublicProjectSearchPage() {
-  return <PageShell title="Public Project Search" className="public-project-search-page" />;
-}
+import {useSearchParams,Link} from 'react-router-dom';
+import {useState,useEffect} from 'react';
+const projects=[{name:'Village Road Construction',location:'Ganjam',status:'In Progress',id:'DEMO-001'},{name:'Drinking Water Supply',location:'Ganjam',status:'Completed',id:'DEMO-002'},{name:'School Building Construction',location:'Khordha',status:'In Progress',id:'DEMO-003'}];
+export default function PublicProjectSearchPage(){const [params,setParams]=useSearchParams();const [q,setQ]=useState(params.get('q')||'');useEffect(()=>setQ(params.get('q')||''),[params]);const term=(params.get('q')||'').toLowerCase();const found=projects.filter(p=>Object.values(p).join(' ').toLowerCase().includes(term));return <main className="inner-page"><h1>Project Search</h1><p className="demo-note">Sample projects for frontend demonstration.</p><form onSubmit={e=>{e.preventDefault();setParams(q.trim()?{q:q.trim()}:{});}}><label htmlFor="q">Project name, district or ID</label><input id="q" value={q} onChange={e=>setQ(e.target.value)}/><button className="primary-btn">Search</button></form><p>{found.length} results</p>{found.map(p=><article className="result-card" key={p.id}><strong>{p.name}</strong><p>{p.id} · {p.location} · {p.status}</p><Link to={'/citizen/public-project-details?id='+p.id}>View details</Link></article>)}{!found.length&&<p>No matching projects.</p>}<Link to="/">Back to home</Link></main>}

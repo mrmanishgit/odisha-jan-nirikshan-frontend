@@ -1,20 +1,6 @@
-import AppRoutes from "./routes/AppRoutes";
-import Header from "./shared/components/Header";
-import Navigation from "./shared/components/Navigation";
-import Sidebar from "./shared/components/Sidebar";
-
+import AppRoutes from './routes/AppRoutes';
+import Header from './shared/components/Header';
+import Footer from './shared/components/Footer';
 export default function App() {
-  return (
-    <>
-      <Header>
-        <Navigation />
-      </Header>
-      <Sidebar>
-        <navigation/>
-      </Sidebar>
-       <AppRoutes />
-      
-      
-    </>
-  );
+  return <><a className="skip-link" href="#content">Skip to content</a><Header/><div id="content"><AppRoutes/></div><Footer/></>;
 }

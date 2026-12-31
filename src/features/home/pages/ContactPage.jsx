@@ -1,0 +1,2 @@
+import {Link} from 'react-router-dom';
+export default function ContactPage(){return <main className="inner-page"><h1>Contact</h1><p>For project observations, use the citizen reporting service.</p><p className="demo-note">Official contact details will be added after approval.</p><div className="inner-links"><Link to="/citizen/citizen-observation">Report observation</Link><Link to="/">Home</Link></div></main>}

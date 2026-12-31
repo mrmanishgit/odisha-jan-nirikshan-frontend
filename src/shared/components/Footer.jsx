@@ -1,4 +1,2 @@
-// Presentational scaffold; behavior and accessibility to be implemented.
-export default function Footer({ children, className = '', ...props }) {
-  return <footer className={`footer ${className}`} {...props}>{children}</footer>;
-}
+import {Link} from 'react-router-dom';
+export default function Footer(){return <footer className="portal-footer"><div className="container footer-inner"><div><strong>Odisha Jan Nirikshan</strong><p>Public Infrastructure Monitoring & Verification System</p></div><div><Link to="/">Home</Link> · <Link to="/contact">Contact</Link> · <Link to="/citizen/citizen-tracking">Track observation</Link></div></div><div className="container footer-note">Frontend demonstration · Data shown is illustrative</div></footer>}
