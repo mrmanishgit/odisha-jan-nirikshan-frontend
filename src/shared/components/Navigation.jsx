@@ -1,27 +1,4 @@
-import { Link } from "react-router-dom";
-import { pages } from "../../config/pages";
-
-export default function Navigation() {
-  return (
-    <nav
-      className="app-navigation"
-      aria-label="Main navigation"
-    >
-      <Link to="/" className="nav-home">
-        Home
-      </Link>
-
-      <details className="module-menu">
-        <summary>All screens</summary>
-
-        <div className="module-menu__content">
-          {pages.map((page) => (
-            <Link key={page.path} to={page.path}>
-              {page.title}
-            </Link>
-          ))}
-        </div>
-      </details>
-    </nav>
-  );
-}
+import { useState, useEffect } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+const links=[['Home','/'],['Projects','/citizen/public-project-search'],['Map','/projects/project-map'],['Report Issue','/citizen/citizen-observation'],['Track','/citizen/citizen-tracking'],['Information','/citizen/citizen-home'],['Contact','/contact']];
+export default function Navigation(){const [open,setOpen]=useState(false);const {pathname}=useLocation();useEffect(()=>setOpen(false),[pathname]);return <><button className="menu-toggle" aria-expanded={open} aria-controls="portal-nav" onClick={()=>setOpen(!open)}>{open?'Close menu':'Menu ☰'}</button><nav id="portal-nav" className={'portal-nav '+(open?'is-open':'')} aria-label="Main navigation">{links.map(([label,path])=><NavLink key={path} to={path} end={path==='/'} onClick={()=>setOpen(false)}>{label}</NavLink>)}<NavLink className="nav-login" to="/login">Login</NavLink><NavLink className="nav-register" to="/register">Register</NavLink></nav></>}

@@ -1,5 +1,4 @@
 @import './tokens.css';
 @import './layout.css';
-* { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; color: var(--text); background: var(--surface); }
-a { color: var(--primary); }
+@import './portal.css';
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#17314a;background:#f5f8fc}a{color:#0756a0}button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ed9c24;outline-offset:3px}.sr-only,.skip-link:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.skip-link:focus{position:fixed;top:0;left:0;z-index:100;background:white;padding:10px}

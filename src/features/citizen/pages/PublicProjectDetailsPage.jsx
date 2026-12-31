@@ -1,6 +1,2 @@
-import PageShell from '../../../shared/components/PageShell';
-
-// UI scaffold only: implement the Public Project Details workflow in a later sprint.
-export default function PublicProjectDetailsPage() {
-  return <PageShell title="Public Project Details" className="public-project-details-page" />;
-}
+import {Link,useSearchParams} from 'react-router-dom';
+export default function PublicProjectDetailsPage(){const [p]=useSearchParams();const id=p.get('id');const data={'DEMO-001':['Village Road Construction','Ganjam','In Progress'],'DEMO-002':['Drinking Water Supply','Ganjam','Completed'],'DEMO-003':['School Building Construction','Khordha','In Progress']};const item=data[id];return <main className="inner-page"><h1>Project Details</h1>{item?<><h2>{item[0]}</h2><p>Project ID: {id}</p><p>District: {item[1]}</p><p>Status: {item[2]}</p><p className="demo-note">Sample data</p></>:<p>Select a project from the search results.</p>}<Link to="/citizen/public-project-search">Back to projects</Link></main>}
