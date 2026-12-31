@@ -119,4 +119,8 @@
         width: 100%;
         justify-content: space-between;
     }
+        .header .app-navigation {
+            width: 100%;
+            justify-content: space-between;
+        }
 }
