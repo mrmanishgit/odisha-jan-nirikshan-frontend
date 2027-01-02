@@ -1,5 +1,13 @@
 @import './tokens.css';
 @import './layout.css';
-* { box-sizing: border-box; }
+* 
+{ box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, sans-serif; color: var(--text); background: var(--surface); }
 a { color: var(--primary); }
+
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
